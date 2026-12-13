@@ -17,8 +17,10 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version-file: clients/web/.nvmrc
-      - run: npm install --global pnpm@10.33.2
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm verify:structure
-      - run: pnpm typecheck
-      - run: pnpm build
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: 1.4.5
+      - run: bun install --frozen-lockfile
+      - run: bun run verify:structure
+      - run: bun run typecheck
+      - run: bun run build

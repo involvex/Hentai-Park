@@ -1,4 +1,4 @@
-// Run after pnpm build. Uses an isolated temporary database and a single loopback Chromium.
+// Run after bun run build. Uses an isolated temporary database and a single loopback Chromium.
 import assert from 'node:assert/strict';
 import {randomUUID} from 'node:crypto';
 import {createRequire} from 'node:module';

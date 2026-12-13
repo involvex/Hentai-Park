@@ -24,8 +24,7 @@
 !assets/runtime/park_runtime.js
 !clients/web/.nvmrc
 !clients/web/package.json
-!clients/web/pnpm-lock.yaml
-!clients/web/pnpm-workspace.yaml
+!clients/web/bun.lock
 !clients/web/tsconfig*.json
 !clients/web/apps/*/package.json
 !clients/web/apps/*/tsconfig.json

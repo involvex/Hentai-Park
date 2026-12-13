@@ -13,7 +13,7 @@ on:
       - 'pubspec.yaml'
       - 'clients/web/.nvmrc'
       - 'clients/web/**/package.json'
-      - 'clients/web/pnpm-*.yaml'
+      - 'clients/web/bun.lock'
       - 'clients/web/scripts/build-polyfills.mjs'
       - '.github/workflows/linux-release.yml'
       - '.github/workflows/release.yml'
@@ -48,13 +48,15 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version-file: clients/web/.nvmrc
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: 1.4.5
       - name: Prepare Rust and shared runtime
         run: |
           rustup toolchain install stable --profile minimal
           rustup default stable
           dirname "$(rustup which cargo)" >> "$GITHUB_PATH"
-          npm install --global pnpm@10.33.2
-          pnpm --dir clients/web --filter @hentai-park/source-runner... install --frozen-lockfile
+          bun install --cwd clients/web --frozen-lockfile
           node clients/web/scripts/build-polyfills.mjs clients/web/assets/runtime/polyfills.js
       - name: Run Linux and shared core tests
         run: |

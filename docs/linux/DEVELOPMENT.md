@@ -4,12 +4,12 @@
 
 ## 构建
 
-在 Linux 工作区使用 Rust stable、Node.js 24、pnpm 10.33.2。请使用 Linux 版 esbuild。若在 WSL 中与 Windows 共用工作目录，可用 `ESBUILD_BINARY_PATH` 指向匹配锁文件的 Linux esbuild，并把 `CARGO_TARGET_DIR` 放在 Linux 文件系统。下面的命令适用于干净的 Linux checkout，在仓库根目录运行。
+在 Linux 工作区使用 Rust stable、Node.js 24、Bun 1.4.5。请使用 Linux 版 esbuild。若在 WSL 中与 Windows 共用工作目录，可用 `ESBUILD_BINARY_PATH` 指向匹配锁文件的 Linux esbuild，并把 `CARGO_TARGET_DIR` 放在 Linux 文件系统。下面的命令适用于干净的 Linux checkout，在仓库根目录运行。
 
 ```sh
 sudo apt update
 sudo apt install build-essential pkg-config clang cmake libssl-dev libgtk-4-dev libwebkitgtk-6.0-dev libgstreamer1.0-dev desktop-file-utils dpkg-dev python3
-pnpm --dir clients/web install --frozen-lockfile
+bun run install:web
 bash clients/linux/package.sh
 (cd test/distribution && sha256sum -c hentai-park_0.16.1-1_amd64.deb.sha256)
 sudo apt install ./test/distribution/hentai-park_0.16.1-1_amd64.deb

@@ -9,18 +9,20 @@ COPY assets ./assets
 COPY clients/web/packages/domain-model/src/block-vocabulary.json ./clients/web/packages/domain-model/src/block-vocabulary.json
 RUN cargo build --release --locked -p park-daemon
 
+FROM oven/bun:1.4.5 AS bun
+
 FROM --platform=$BUILDPLATFORM ${BASE_IMAGE} AS build
 WORKDIR /app/clients/web
-RUN npm install -g pnpm@10.33.2
-COPY clients/web/.nvmrc clients/web/package.json clients/web/pnpm-lock.yaml clients/web/pnpm-workspace.yaml clients/web/tsconfig.json clients/web/tsconfig.base.json ./
+COPY --from=bun /usr/local/bin/bun /usr/local/bin/bun
+COPY clients/web/.nvmrc clients/web/package.json clients/web/bun.lock clients/web/tsconfig.json clients/web/tsconfig.base.json ./
 COPY clients/web/packages ./packages
 COPY clients/web/apps ./apps
 COPY clients/web/scripts ./scripts
 COPY assets /app/assets
 COPY pubspec.yaml /app/pubspec.yaml
-RUN pnpm install --frozen-lockfile
+RUN bun install --frozen-lockfile
 RUN node scripts/build.mjs --external-daemon
-RUN CI=true pnpm install --prod --frozen-lockfile --offline
+RUN CI=true bun install --frozen-lockfile --production
 
 FROM ${BASE_IMAGE} AS runtime
 ARG TARGETARCH
@@ -30,7 +32,6 @@ WORKDIR /app/clients/web
 COPY --from=build /app/pubspec.yaml /app/pubspec.yaml
 COPY --from=build /app/clients/web/.nvmrc ./.nvmrc
 COPY --from=build /app/clients/web/package.json ./package.json
-COPY --from=build /app/clients/web/pnpm-workspace.yaml ./pnpm-workspace.yaml
 COPY --from=build /app/clients/web/node_modules ./node_modules
 COPY --from=build /app/clients/web/assets ./assets
 COPY --from=build /app/clients/web/scripts ./scripts

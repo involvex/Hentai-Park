@@ -44,7 +44,10 @@ def main(ndk, output, abis):
         dest.mkdir(parents=True, exist_ok=True)
         lib = dest / "libpark_ffi.so"
         shutil.copyfile(build / target / "release" / lib.name, lib)
-    subprocess.run(["cargo", "run", "--locked", "-p", "park-bindgen", "--", "generate", str(lib),
+    # Release .so 只有 .dynsym，UniFFI 0.32 读不到；Kotlin 契约改从同次构建的 .a 生成。
+    bindgen_target = TARGETS[abis[0]][0]
+    bindgen_lib = build / bindgen_target / "release" / "libpark_ffi.a"
+    subprocess.run(["cargo", "run", "--locked", "-p", "park-bindgen", "--", "generate", str(bindgen_lib),
                     "--language", "kotlin", "--out-dir", str(output / "kotlin"), "--no-format"],
                    cwd=ROOT, env=base_env, check=True)
 

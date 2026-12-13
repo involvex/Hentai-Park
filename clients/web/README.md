@@ -8,13 +8,13 @@
 
 请先阅读[密钥与升级说明](DEPLOYMENT.md#先准备卷外密钥)。本机模式和 Compose 默认在数据目录外生成密钥，直接运行 Server 须配置 `WEB_DATA_KEY_FILE`。
 
-从源码运行需要 Node.js 24.22.3+（24.x LTS）、pnpm 10.33.2、Rust 和本机 C 编译工具链。构建会把当前平台的服务程序放入 Web 应用目录。
+从源码运行需要 Node.js 24.22.3+（24.x LTS）、Bun 1.4.5、Rust 和本机 C 编译工具链。Bun 安装依赖；构建与运行由 Node 执行，并把当前平台的服务程序放入 Web 应用目录。也可在仓库根目录使用 `bun run install:web`、`build:web`、`start:web`。
 
 ```powershell
-pnpm install --frozen-lockfile
-pnpm build
-pnpm --filter @hentai-park/browser-worker exec playwright install chromium
-pnpm start
+bun install --frozen-lockfile
+bun run build
+bun --cwd apps/browser-worker x playwright install chromium
+bun run start
 ```
 
 默认访问 http://127.0.0.1:8787。Windows 可运行 start-web.bat；开发运行 dev-web.bat。复制 .env.example 到 .env 配置数据目录。启用应用锁后，可在设置中配置独立的应用锁 PIN（或使用 `DATA_DIR/instance.key` 凭据）解锁。远程部署须使用 Server 模式、强凭据，可信私网可按 IP 直接访问，HTTPS 代理需指定外部来源，详见 [DEPLOYMENT.md](DEPLOYMENT.md)。

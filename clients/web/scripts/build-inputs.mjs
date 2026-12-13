@@ -8,8 +8,8 @@ const inputPaths = [
   'Cargo.lock', 'Cargo.toml', 'pubspec.yaml', 'native',
   'assets/sources', 'assets/runtime/park_runtime.js',
   'clients/web/apps', 'clients/web/packages', 'clients/web/scripts',
-  'clients/web/package.json', 'clients/web/pnpm-lock.yaml',
-  'clients/web/pnpm-workspace.yaml', 'clients/web/tsconfig.base.json',
+  'clients/web/package.json', 'clients/web/bun.lock',
+  'clients/web/tsconfig.base.json',
   'clients/web/tsconfig.json',
 ];
 const outputDirectories = new Set(['node_modules', 'dist', 'target', 'coverage']);

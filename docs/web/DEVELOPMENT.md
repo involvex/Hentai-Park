@@ -4,16 +4,16 @@
 
 ## 构建与目录
 
-Web 位于 `clients/web`，使用独立 pnpm workspace。从仓库根目录构建需要 Node.js 24.22.3+（24.x）、pnpm 10.33.2、Rust 与对应目标的 C 编译工具链。容器构建在独立的目标架构阶段编译 Rust。
+Web 位于 `clients/web`，使用独立 Bun workspace。从仓库根目录构建需要 Node.js 24.22.3+（24.x）、Bun 1.4.5、Rust 与对应目标的 C 编译工具链。Bun 安装依赖并转发脚本；类型检查、构建与运行由 Node 24 执行。容器构建在独立的目标架构阶段编译 Rust。
 
-```sh
-pnpm --dir clients/web install --frozen-lockfile
-pnpm --dir clients/web verify:structure
-pnpm --dir clients/web typecheck
-pnpm --dir clients/web build
-pnpm --dir clients/web --filter @hentai-park/browser-worker exec playwright install chromium
-pnpm --dir clients/web start
-pnpm --dir clients/web dev
+```powershell
+bun run install:web
+bun run verify:web
+bun run typecheck:web
+bun run build:web
+bun run playwright:web
+bun run start:web
+bun run dev:web
 ```
 
 Linux 原生运行还需 Playwright 系统库，可使用 `playwright install --with-deps chromium`。Dockerfile 已安装匹配锁文件的 Chromium 和系统库，不需要宿主机安装浏览器。运行镜像使用生产依赖，由 tini 管理进程。

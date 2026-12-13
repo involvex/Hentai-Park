@@ -1,0 +1,17 @@
+{
+  "name": "hentai-park",
+  "private": true,
+  "scripts": {
+    "build:android": "node tools/run-gradle.mjs -p clients/android :app:assembleRelease",
+    "build:android:x64": "node tools/run-gradle.mjs -p clients/android :app:assembleDebug -PparkAbis=x86_64",
+    "install:web": "bun install --cwd clients/web --frozen-lockfile",
+    "dev:web": "bun run --cwd clients/web dev",
+    "start:web": "bun run --cwd clients/web start",
+    "build:web": "bun run --cwd clients/web build",
+    "typecheck:web": "bun run --cwd clients/web typecheck",
+    "verify:web": "bun run --cwd clients/web verify:structure",
+    "contract:generate": "bun run --cwd clients/web contract:generate",
+    "playwright:web": "bun --cwd clients/web/apps/browser-worker x playwright install chromium",
+    "check": "node tools/run-powershell.mjs tools/check.ps1"
+  }
+}

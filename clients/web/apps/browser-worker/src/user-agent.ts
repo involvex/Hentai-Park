@@ -4,7 +4,7 @@ import {dirname,join} from 'node:path';
 import {configureSourceUserAgent,getSourceUserAgent} from '@hentai-park/source-host';
 
 // Resolve metadata through Playwright's own dependency graph, including bundled
-// test modules and pnpm's isolated package layout. A broken install must be visible.
+// test modules and the workspace package layout. A broken install must be visible.
 const metadataRequire=createRequire(import.meta.url);
 const playwrightRequire=createRequire(metadataRequire.resolve('playwright/package.json'));
 const coreDirectory=dirname(playwrightRequire.resolve('playwright-core/package.json'));

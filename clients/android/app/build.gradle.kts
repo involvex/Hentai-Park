@@ -89,7 +89,7 @@ val buildCore by tasks.registering(Exec::class) {
     commandLine("python", "tools/build_android_core.py", ndkDir.get().asFile, generated.get().asFile, targets.get())
 }
 val buildSourceAssets = tasks.register<Exec>("buildSourceAssets") {
-    inputs.files(repo.resolve("clients/web/scripts/build-polyfills.mjs"), repo.resolve("clients/web/pnpm-lock.yaml"),
+    inputs.files(repo.resolve("clients/web/scripts/build-polyfills.mjs"), repo.resolve("clients/web/bun.lock"),
         repo.resolve("clients/web/apps/source-runner/package.json"))
     val output=runtimeAssets.get().file("park_polyfills.js").asFile
     outputs.file(output)

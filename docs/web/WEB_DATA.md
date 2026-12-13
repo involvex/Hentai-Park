@@ -101,7 +101,7 @@ queued/running/paused/failed --cancel--> cancelling --cancelled--> cancelled
 
 ## 可重复验证
 
-历史领域测试编译领域包并运行行为测试，临时目录由根目录 `/test/` 忽略规则保护。包的 scripts 目前只提供 typecheck，不提供不存在的 package test 入口。正式构建使用 `pnpm build`，类型检查使用 `pnpm typecheck`；两者都不能替代领域行为与集成功能验证。
+历史领域测试编译领域包并运行行为测试，临时目录由根目录 `/test/` 忽略规则保护。包的 scripts 目前只提供 typecheck，不提供不存在的 package test 入口。正式构建使用 `bun run build`，类型检查使用 `bun run typecheck`；两者都不能替代领域行为与集成功能验证。
 
 ## DATA-004/005 服务约束
 

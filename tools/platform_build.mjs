@@ -33,7 +33,7 @@ if (command === 'metadata') {
     const paths = diff.stdout.trim().split(/\r?\n/);
     const shared = paths.some(p => /^(native\/|Cargo\.|assets\/(?!sources\/)|LICENSE$|docs\/licenses\/|pubspec\.|tools\/(?:platform_build|ios_)|\.github\/workflows\/)/.test(p));
     if (!shared) selected = platforms.filter(p => paths.some(f => f.startsWith(`clients/${p.platform}/`) ||
-      (p.platform === 'android' && /^(clients\/android\/|native\/|Cargo\.|tools\/(?:build_android_core\.py|park-bindgen\/)|assets\/sources\/|clients\/web\/(?:pnpm-|scripts\/build-polyfills|packages\/domain-model\/))/.test(f))));
+      (p.platform === 'android' && /^(clients\/android\/|native\/|Cargo\.|tools\/(?:build_android_core\.py|park-bindgen\/)|assets\/sources\/|clients\/web\/(?:bun\.lock|scripts\/build-polyfills|packages\/domain-model\/))/.test(f))));
   }
   output('build', selected.length > 0 ? 'true' : 'false');
   output('matrix', JSON.stringify({ include: selected }));

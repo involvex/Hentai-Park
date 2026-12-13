@@ -6,18 +6,18 @@
 
 ## 环境与构建
 
-Android、Apple、Windows、Linux 和 Web 各自使用平台工具链，共享 Rust 核心、站点插件和数据契约。安装 Node.js 24.22.3、pnpm 10.33.2 与 Rust stable 后，在仓库根目录运行 `pnpm --dir clients/web install --frozen-lockfile`。
+Android、Apple、Windows、Linux 和 Web 各自使用平台工具链，共享 Rust 核心、站点插件和数据契约。安装 Node.js 24.22.3、Bun 1.4.5 与 Rust stable 后，在仓库根目录运行 `bun run install:web`。Bun 负责安装 Web 依赖；类型检查、构建与运行仍由 Node 24 执行。
 
 ### Android 手机和平板
 
-使用 JDK 17、Gradle 9.3.1、Android SDK 36 和 NDK 28.2.13676358。将 `ANDROID_HOME` 或 `clients/android/local.properties` 的 `sdk.dir` 指向包含 `platforms`、`build-tools`、`platform-tools` 和 `ndk` 的目录。
+使用 JDK 17、Gradle 9.3.1、Android SDK 36 和 NDK 28.2.13676358。将 `ANDROID_HOME` 或 `clients/android/local.properties` 的 `sdk.dir` 指向包含 `platforms`、`build-tools`、`platform-tools` 和 `ndk` 的目录。根目录脚本通过 `tools/run-gradle.mjs` 解析 `PATH` 上的 `gradle.ps1`、`gradle.cmd` 或 `gradle`。
 
 ```powershell
 rustup target add aarch64-linux-android armv7-linux-androideabi x86_64-linux-android
-gradle -p clients/android :app:assembleRelease
+bun run build:android
 ```
 
-测试包可使用 `:app:assembleDebug -PparkAbis=x86_64`。正式签名读取 `android/key.properties` 中的 `storeFile`、`storePassword`、`keyAlias`、`keyPassword`。构建保留原包名、数据目录和凭据存储；加密存储依赖的版本和摘要仍由 `pubspec.lock` 固定。
+测试包可使用 `bun run build:android:x64`（`:app:assembleDebug -PparkAbis=x86_64`）。正式签名读取 `android/key.properties` 中的 `storeFile`、`storePassword`、`keyAlias`、`keyPassword`。构建保留原包名、数据目录和凭据存储；加密存储依赖的版本和摘要仍由 `pubspec.lock` 固定。
 
 ### Linux
 
@@ -136,7 +136,7 @@ Android、Apple 通过共享核心按调用创建和关闭 QuickJS 实例，所�
 
 ## 检查与验证
 
-在仓库根目录运行 `.\tools\check.ps1`，检查八语言文案和官方插件清单。各平台编译与实际运行通过自己的入口验收。修改公共契约 `assets/public-contract.json` 后，运行 `pnpm --dir clients/web run contract:generate` 并同步对应平台的生成定义。
+在仓库根目录运行 `bun run check`（或 `.\tools\check.ps1`），检查八语言文案和官方插件清单。各平台编译与实际运行通过自己的入口验收。修改公共契约 `assets/public-contract.json` 后，运行 `bun run contract:generate` 并同步对应平台的生成定义。
 
 - 所有测试、复现脚本、夹具和测试产物统一放在仓库根目录的 `test/`，由 `.gitignore` 排除。
 - 公开内容只使用占位符和演示数据，不提交本机配置、签名私钥、真实账号或会话、用户备份、抓包及原始日志。站点会话提取过程与逆向调试记录不作为公开协议文档。反馈使用应用导出的脱敏报告；Git 忽略规则不能替代提交和发布附件检查。若凭据已公开，先撤销或轮换，再清理文件与历史引用。
@@ -301,7 +301,7 @@ GitHub Release 正文就是应用内更新对话框的内容，由各平台更�
 
 ## Web 客户端
 
-Web 工程位于 `clients/web`，共用根 `assets/sources` 与 `assets/runtime`，不维护第二套插件或 SDK。独立 Node/pnpm 基线、启动器、生成资产、Docker Hub 工作流与验证边界见 [Web 开发说明](web/DEVELOPMENT.md)；用户入口见 [Web 部署](../clients/web/DEPLOYMENT.md)。
+Web 工程位于 `clients/web`，共用根 `assets/sources` 与 `assets/runtime`，不维护第二套插件或 SDK。独立 Bun 安装 / Node 24 运行基线、启动器、生成资产、Docker Hub 工作流与验证边界见 [Web 开发说明](web/DEVELOPMENT.md)；用户入口见 [Web 部署](../clients/web/DEPLOYMENT.md)。
 
 ## Windows 客户端
 
