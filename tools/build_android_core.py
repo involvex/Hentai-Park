@@ -48,6 +48,7 @@ def main(ndk, output, abis):
     bindgen_target = TARGETS[abis[0]][0]
     bindgen_lib = build / bindgen_target / "release" / "libpark_ffi.a"
     subprocess.run(["cargo", "run", "--locked", "-p", "park-bindgen", "--", "generate", str(bindgen_lib),
+                    "--config", ROOT / "native/park-ffi/uniffi.toml",
                     "--language", "kotlin", "--out-dir", str(output / "kotlin"), "--no-format"],
                    cwd=ROOT, env=base_env, check=True)
 
